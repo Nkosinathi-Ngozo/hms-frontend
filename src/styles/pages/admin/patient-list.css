@@ -1,0 +1,293 @@
+.patients-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.patients-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.patients-list-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.patients-list-header p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+}
+
+.add-patient-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: hsl(210, 100%, 45%);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-patient-btn:hover {
+  background: hsl(210, 100%, 40%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px hsla(210, 100%, 50%, 0.25);
+}
+
+.patients-list-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.12),
+    0 4px 10px rgba(0,0,0,0.06);
+  border: 1px solid hsl(var(--border));
+  overflow: hidden;
+}
+
+.patients-list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.patients-list-card-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.patients-list-card-header p {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.patients-list-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.patients-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+   border: 1px solid hsl(216, 4%, 54%);
+}
+
+.patients-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.patients-search-wrapper input {
+  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  width: 220px;
+  transition: all 0.2s ease;
+}
+
+.patients-search-wrapper input:focus {
+  outline: none;
+  border-color: hsl(210, 100%, 45%);
+  box-shadow: 0 0 0 3px hsla(210, 100%, 50%, 0.1);
+}
+
+.patients-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 9px;
+   border: 1px solid hsl(216, 4%, 54%);
+}
+
+.patients-action-btn.icon-only {
+  padding: 0.5rem;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+
+.patients-action-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.patients-table-wrapper {
+  overflow-x: auto;
+}
+
+.patients-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.patients-table th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted));
+  border-bottom:  1px solid hsl(216, 4%, 54%);
+}
+
+.patients-table td {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  border-bottom:  1px solid hsl(216, 4%, 54%);
+  vertical-align: middle;
+}
+
+.patients-table tr:hover td {
+  background: hsl(var(--muted) / 0.5);
+}
+
+.patient-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.patient-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: hsl(210, 100%, 95%);
+  color: hsl(210, 100%, 45%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  overflow: hidden;
+}
+
+.patient-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  color: hsl(142, 76%, 30%);
+}
+
+.status-badge.inactive {
+  color: hsl(45, 93%, 30%);
+}
+
+.condition-text {
+  font-weight: 500;
+}
+
+.doctor-link {
+  color: hsl(210, 100%, 45%);
+  cursor: pointer;
+}
+
+.doctor-link:hover {
+  text-decoration: underline;
+}
+
+.patient-actions-wrapper {
+  position: relative;
+}
+
+.patient-actions-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.patient-actions-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.actions-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.actions-dropdown-header {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.actions-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  background: transparent;
+  border: none;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: left;
+}
+
+.actions-dropdown-item:hover {
+  background: hsl(var(--muted));
+}
+
+.actions-dropdown-item.deactivate {
+  color: hsl(0, 84%, 50%);
+}
+
+.actions-dropdown-item.deactivate:hover {
+  background: hsl(0, 84%, 97%);
+}

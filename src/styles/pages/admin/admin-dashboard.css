@@ -1,0 +1,18 @@
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-dashboard-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.admin-dashboard-header p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+}
+

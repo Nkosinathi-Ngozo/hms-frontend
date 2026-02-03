@@ -1,0 +1,154 @@
+.admin-sidebar {
+  width: 250px;
+  height: 100vh;
+  background: hsl(var(--background));
+  border-right: 1px solid rgb(239, 239, 239);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-sidebar-header {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex;
+  justify-content: center; 
+  align-items: center;    
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.admin-logo-img {
+  width: 80px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.admin-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+.admin-menu-item {
+  margin-bottom: 0.25rem;
+}
+
+.admin-menu-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  color: hsl(var(--foreground));
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+}
+
+.admin-menu-button:hover {
+  background: hsl(210, 100%, 97%);
+}
+
+.admin-menu-button.active,
+.admin-menu-button.expanded {
+  background: hsl(210, 100%, 95%);
+  color: hsl(210, 100%, 45%);
+  border-left-color: hsl(210, 100%, 45%);
+}
+
+.admin-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.admin-menu-title {
+  flex: 1;
+  text-align: left;
+}
+
+.admin-menu-arrow {
+  color: hsl(var(--muted-foreground));
+}
+
+.admin-submenu {
+  padding-left: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-submenu-link {
+  padding: 0.625rem 1rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-left: 2px solid transparent;
+}
+
+.admin-submenu-link:hover {
+  color: hsl(210, 100%, 45%);
+  background: hsl(210, 100%, 98%);
+}
+
+.admin-submenu-link.active {
+  color: hsl(210, 100%, 45%);
+  background: hsl(210, 100%, 95%);
+  border-left-color: hsl(210, 84%, 44%);
+  font-weight: 500;
+}
+
+.admin-sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.admin-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: hsl(210, 100%, 45%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.admin-user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.admin-user-role {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}

@@ -1,0 +1,143 @@
+/* MAIN WRAPPER */
+.booking-confirmation-wrapper {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+/* SUCCESS SECTION */
+.success-content {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Green tick circle */
+.tick-circle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;          /* smaller size */
+  height: 60px;
+  border-radius: 50%;
+  background-color: #22c55e; /* green */
+  margin: 0 auto 10px;
+}
+
+.tick {
+  color: #ffffff; /* white tick */
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.success-content h4 {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #111827;
+  font-weight: 600;
+}
+
+/* BOOKING CARD */
+.booking-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 auto 20px auto;
+  max-width: 100%;
+  background: #ffffff;
+}
+
+.booking-card-body {
+  display: flex;
+  gap: 20px;
+}
+
+/* LEFT SIDE (DOCTOR IMAGE + INFO) */
+.booking-doctor-left {
+  display: flex;
+  gap: 15px;
+}
+
+.booking-doctor-img img {
+  width: 85px;
+  height: 85px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.booking-doctor-info h4 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.booking-doctor-info p {
+  margin: 2px 0;
+  color: #6b7280;
+}
+
+.booking-doctor-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* RIGHT SIDE LIST */
+.booking-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.booking-list ul li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.booking-list ul li span {
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+/* BUTTONS BELOW CARD */
+.success-btn {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.prime-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-light {
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* BACK TO DASHBOARD */
+.success-dashboard-link {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.success-dashboard-link button {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+}

@@ -1,0 +1,48 @@
+.doctor-schedule-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.doctor-schedule-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.doctor-schedule-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.doctor-schedule-header p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+}
+
+.schedule-placeholder {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid hsl(var(--border));
+}
+
+.schedule-icon {
+  color: hsl(210, 100%, 80%);
+  margin-bottom: 1rem;
+}
+
+.schedule-placeholder h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.5rem;
+}
+
+.schedule-placeholder p {
+  color: hsl(var(--muted-foreground));
+}

@@ -1,0 +1,319 @@
+.specializations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.specializations-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.specializations-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.specializations-header p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+}
+
+.specializations-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.12),
+    0 4px 10px rgba(0,0,0,0.06);
+  border: 1px solid hsl(var(--border));
+  overflow: hidden;
+}
+
+.specializations-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.specializations-card-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.25rem;
+}
+
+.specializations-card-header p {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.specializations-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.specializations-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  border: 1px solid hsl(216, 4%, 54%);
+}
+
+.specializations-search .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.specializations-search input {
+  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  width: 220px;
+  transition: all 0.2s ease;
+}
+
+.specializations-search input:focus {
+  outline: none;
+  border-color: hsl(210, 100%, 45%);
+  box-shadow: 0 0 0 3px hsla(210, 100%, 50%, 0.1);
+}
+
+.add-spec-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: hsl(210, 100%, 45%);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-spec-btn:hover {
+  background: hsl(210, 100%, 40%);
+}
+
+.specializations-table-wrapper {
+  overflow-x: auto;
+}
+
+.specializations-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+}
+
+.specializations-table th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted));
+  border-bottom: 1px solid hsl(240, 1%, 86%);
+}
+
+.specializations-table td {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  border-bottom: 1px solid hsl(240, 1%, 86%);
+}
+
+.specializations-table tr:hover td {
+  background: hsl(var(--muted) / 0.5);
+}
+
+.spec-name {
+  font-weight: 500;
+}
+
+.spec-desc {
+  color: hsl(210, 100%, 45%);
+}
+
+.spec-dept {
+  color: hsl(210, 100%, 45%);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  color: hsl(142, 99%, 27%);
+}
+
+.status-badge.inactive {
+  color: hsl(45, 93%, 30%);
+}
+
+.spec-actions-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.spec-actions-btn:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.modal-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-body .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+ 
+}
+
+.modal-body .form-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.modal-body .form-field input,
+.modal-body .form-field textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(191, 192, 192);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.modal-body .form-field input:focus,
+.modal-body .form-field textarea:focus {
+  outline: none;
+  border-color: hsl(210, 100%, 45%);
+  box-shadow: 0 0 0 3px hsla(210, 100%, 50%, 0.1);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--muted) / 0.3);
+}
+
+.cancel-btn {
+  padding: 0.625rem 1rem;
+  background: white;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: hsl(var(--muted));
+}
+
+.save-btn {
+  padding: 0.625rem 1rem;
+  background: hsl(210, 100%, 45%);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  background: hsl(210, 100%, 40%);
+}

@@ -1,0 +1,536 @@
+/* booking.css - plain CSS styled to match screenshot layout as close as possible */
+
+:root{
+    --bg:#fff;
+    --muted:#595959;
+    --accent:#0b84ff;
+    --accent-2:#0a66d6;
+    --success:#28a745;
+    --card:#fff;
+    --border:#e6ebf0;
+    --shadow: 0 6px 18px rgba(27,35,45,0.04);
+    --rounded:10px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  
+  body, html, .app-shell {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: #222;
+  }
+  
+  /* header */
+  .booking-header{
+    background: #e9f0f7;
+    border-bottom: 1px solid #d8e3ee;
+    padding: 28px 48px;
+    text-align: center;
+  }
+  .booking-header h1 {
+    margin: 0;
+    font-size: 36px;
+    color: #22243a;
+  }
+  .breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  
+  /* layout */
+  .booking-body {
+    display: flex;
+    gap: 28px;
+    padding: 10px 48px;
+    align-items: flex-start;
+    justify-content: space-between; /* ensures columns are spaced correctly */
+
+  }
+  
+  .left-col {
+    width: 70%;
+    flex-shrink: 0; /* prevents shrinking */
+  }
+  
+  .right-col {
+    width: 30%;
+    flex-shrink: 0; /* prevents shrinking */
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* panel title */
+  .panel-title {
+    margin: 0 0 18px 0;
+    color: #2f3a4a;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  /* date-range row */
+  .date-range-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .field-label { color: var(--muted); margin-right: 6px; font-size: 14px; }
+  .date-range-controls {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .date-range-controls input[type="date"]{
+    padding:8px 10px;
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:6px;
+  }
+  
+  /* load days button */
+  .load-days-btn{
+    margin-left: 8px;
+    background: #fff;
+    border:1px solid var(--border);
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  
+  /* card container like screenshot */
+  .slots-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  
+  /* date strip: horizontal scroll */
+  .date-strip{
+    display:flex;
+    gap: 12px;
+    overflow-x:auto;
+    padding: 10px 6px;
+    margin-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .date-strip::-webkit-scrollbar{ height: 9px; }
+  .date-strip::-webkit-scrollbar-thumb{ background: rgba(0,0,0,0.12); border-radius: 6px; }
+  
+  .date-pill{
+    min-width:92px;
+    flex:0 0 auto;
+    border-radius:8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding:10px;
+    text-align:center;
+    cursor: pointer;
+  }
+  .date-pill.active{
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent-2);
+    box-shadow: 0 6px 16px rgba(11,132,255,0.14);
+  }
+  .date-weekday { font-size: 13px; color: #2E3842; }
+  .date-monthday { font-weight:700; font-size: 14px; margin-top:6px; }
+  
+  /* empty message */
+  .date-strip-empty {
+    padding: 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  
+  .choose-date-book{
+    display: flex;
+    gap: 2;
+  }
+  /* sessions row: three columns */
+  .sessions-row{
+    display:flex;
+    gap: 18px;
+    margin-top: 8px;
+    align-items:flex-start;
+  }
+  .session-col{
+    flex: 1;
+    min-width: 0;
+  }
+  .session-title{
+    text-align:center;
+    font-weight:700;
+    margin-bottom: 10px;
+    color:#333;
+  }
+  
+  /* slot list vertical stack */
+  .slot-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  
+  /* slot appearance - matches screenshot style */
+  .slot-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid transparent;
+    background: #f4f6f8; /* grey background similar to screenshot */
+    color:#3a3f45;
+    cursor:pointer;
+    text-align:left;
+    font-size:14px;
+    box-shadow: none;
+  }
+  .slot-item .clock { display:inline-flex; align-items:center; justify-content:center; color:#6b7685; }
+  .slot-item .slot-text { flex:1; text-align:left; }
+  
+  .slot-item:hover { transform: translateY(-1px); }
+  
+  /* selected */
+  .slot-item.selected{
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent-2);
+    box-shadow: 0 6px 18px rgba(10,102,214,0.12);
+  }
+  .slot-item.selected .clock { color: rgba(255,255,255,0.95); }
+  
+  /* disabled style */
+  .slot-item.disabled{
+    opacity: 0.55;
+    cursor: not-allowed;
+    background:#f0f2f4;
+    color:#9aa4b2;
+  }
+  .slot-item.disabled .clock { color:#aab6c2; }
+  
+  /* load more */
+  .load-more{
+    margin-top:8px;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    cursor:pointer;
+    text-decoration: underline;
+    font-size: 13px;
+  }
+  
+  /* next row */
+  .next-row{
+    margin-top:18px;
+  }
+  .next-btn{
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .next-btn:disabled{
+    background:#cfe6ff;
+    cursor:not-allowed;
+  }
+  
+  /* RIGHT COLUMN cards */
+  .summary-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  
+  /* doctor card */
+  .doctor-card { align-items:center; }
+  .avatar{
+    width:52px;
+    height:52px;
+    background: linear-gradient(135deg,#e7eefb,#dfeef8);
+    border-radius:50%;
+    border:1px solid #e3eef9;
+    flex:0 0 52px;
+  }
+  .doctor-info { flex:1; }
+  .doc-name { font-weight:700; font-size:14px; }
+  .doc-role { color:var(--muted); font-size:13px; margin-top:4px; }
+  .doc-actions { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+  .verified { color: var(--success); font-weight:700; }
+  .edit-link { color: var(--accent); text-decoration: none; font-size:13px; }
+  
+  /* support card */
+  .support-head{ font-weight:700; margin-bottom:6px; }
+  .support-body{ color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .chat-btn{
+    align-self:flex-start;
+    padding:8px 10px;
+    border-radius:8px;
+    background: transparent;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    cursor:pointer;
+  }
+  
+  /* app card */
+  .app-head{ font-weight:700; margin-bottom:6px; }
+  .app-body{ color:var(--muted); font-size:13px; margin-bottom:10px; }
+  .app-badges{ display:flex; gap:8px; }
+  .badge{ padding:6px 10px; border-radius:6px; border:1px solid #e8eef6; font-size:12px; background:#fff; }
+  
+  /* responsive */
+  @media (max-width: 980px) {
+    .booking-body { flex-direction: column; padding: 20px; }
+    .left-col, .right-col { width: 100%; }
+    .sessions-row { flex-direction: column; }
+  }
+  
+
+  /* calender.css */
+.booking-date {
+    position: relative;
+    font-family: Arial, sans-serif;
+  }
+  
+  .booking-date p {
+    font-weight: bold;
+    margin: 0 10px 0 0;
+  }
+  
+  .bookingrange {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    width: 220px;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+  }
+  
+  .bookingrange:hover {
+    border-color: #888;
+  }
+  
+  .bookingrange .calendar-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  
+  .bookingrange input.date-range-picker {
+    border: none;
+    outline: none;
+    flex: 1;
+    cursor: pointer;
+    background: transparent;
+  }
+  
+  .bookingrange i {
+    margin-left: 8px;
+    color: #555;
+  }
+  
+  .calendar-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    border-radius: 6px;
+    background: #fff;
+    padding: 6px;
+    z-index: 10;
+  }
+  
+  .bookingrange input.calendar-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    cursor: pointer;
+    background: transparent;
+    font-size: 14px;
+  }
+  
+  
+
+  /* Doctor Summary Card */
+.doctor-summary-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+  }
+  
+  .doctor-summary-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .doctor-summary-avatar {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-background);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+  }
+  
+  .doctor-summary-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .doctor-summary-specialty {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .doctor-summary-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .rating-reviews {
+    color: var(--color-text-muted);
+  }
+  
+  .doctor-summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+  }
+  
+  .summary-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .summary-detail .fee-label {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .doctor-availability {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-full);
+  }
+  
+  .doctor-availability.today {
+    color: var(--color-success);
+    background-color: var(--color-success-light);
+  }
+  
+  .doctor-availability.other {
+    color: var(--color-warning);
+    background-color: var(--color-warning-light);
+  }
+  
+  .slot-doctor-section {
+    width: 100%;
+  }
+  
+  
+  
+
+  /* Make the input use the same styling as bookingrange */
+.date-range-cont {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    width: 220px;
+    cursor: pointer;
+    background: #fff;
+  }
+  
+  
+  
+  /* Removes weird Chrome date-input inner spacing */
+  .date-range-cont input[type="date"]::-webkit-datetime-edit,
+  .date-range-cont input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .date-range-cont input[type="date"]::-webkit-datetime-edit-text,
+  .date-range-cont input[type="date"]::-webkit-datetime-edit-month-field,
+  .date-range-cont input[type="date"]::-webkit-datetime-edit-day-field,
+  .date-range-cont input[type="date"]::-webkit-datetime-edit-year-field {
+      padding: 0;
+  }
+  
+  /* Keep calendar icon aligned */
+  .date-range-cont .calendar-icon {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+  }
+  
+  .date-range-cont i {
+      margin-left: 8px;
+      color: #555;
+  }
+  
+
+  .calendar-popup {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    background: white;
+    z-index: 2000;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  }
+  
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: #000;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 4px 0;
+    cursor: pointer;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0px 48px;
+
+  }
+  
+  .back-btn:hover {
+    text-decoration: underline;
+  }
+  
